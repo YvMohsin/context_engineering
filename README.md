@@ -1,6 +1,6 @@
 # 🧱 Context Engineering with LangGraph 
 
-> “Context engineering is the art and science of filling the context window with just the right information at each step of an agent’s trajectory.”
+> ***“Context engineering is the art and science of filling the context window with just the right information at each step of an agent’s trajectory.”***
 
 Agents rely on context—such as instructions, tool feedback, and external knowledge—to perform effectively. **Context engineering** ensures that at each step, an agent gets only what it needs. This repository provides interactive Jupyter notebooks demonstrating different strategies—**Write, Select, Compress, and Isolate**—all implemented with **LangGraph**.
 
@@ -10,12 +10,12 @@ Agents rely on context—such as instructions, tool feedback, and external knowl
 
 Explore the full set of notebooks in the `context_engineering/` directory—each showcasing a distinct context engineering strategy.
 
-| #    | Notebook                     | Strategy         | Colab Link                                                   |
-| ---- | ---------------------------- | ---------------- | ------------------------------------------------------------ |
-| 1    | **1_write_context.ipynb**    | Write Context    | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ashishpatel26/context_engineering/blob/main/context_engineering/1_write_context.ipynb) |
-| 2    | **2_select_context.ipynb**   | Select Context   | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ashishpatel26/context_engineering/blob/main/context_engineering/2_select_context.ipynb) |
-| 3    | **3_compress_context.ipynb** | Compress Context | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ashishpatel26/context_engineering/blob/main/context_engineering/3_compress_context.ipynb) |
-| 4    | **4_isolate_context.ipynb**  | Isolate Context  | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ashishpatel26/context_engineering/blob/main/context_engineering/4_isolate_context.ipynb) |
+| #    | Notebook                     | Strategy         | Strategy Description                                         | Colab Link                                                   |
+| ---- | ---------------------------- | ---------------- | ------------------------------------------------------------ | ------------------------------------------------------------ |
+| 1    | **1_write_context.ipynb**    | Write Context    | Save context externally (e.g., memory, state) to reduce load on the context window. Ideal for persisting long-term or reusable information. | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ashishpatel26/context_engineering/blob/main/context_engineering/1_write_context.ipynb) |
+| 2    | **2_select_context.ipynb**   | Select Context   | Retrieve only the most relevant context into the LLM window. Supports tools like memory, RAG, and tool selection. | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ashishpatel26/context_engineering/blob/main/context_engineering/2_select_context.ipynb) |
+| 3    | **3_compress_context.ipynb** | Compress Context | Reduce token-heavy content via summarization. Useful for optimizing long conversations or tool outputs. | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ashishpatel26/context_engineering/blob/main/context_engineering/3_compress_context.ipynb) |
+| 4    | **4_isolate_context.ipynb**  | Isolate Context  | Separate workflows and data across agents or tasks. Prevents context overload via structured isolation. | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ashishpatel26/context_engineering/blob/main/context_engineering/4_isolate_context.ipynb) |
 
 ## 🚀 Quickstart 
 
@@ -102,7 +102,7 @@ Each strategy is accompanied by practical examples in this repo—see the notebo
 ### 1. Write Context
 **Description**: Saving information outside the context window to help an agent perform a task.
 
-### 📚 **What's Covered in [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/YOUR_USERNAME/YOUR_REPOSITORY/blob/main/PATH_TO_NOTEBOOK.ipynb)**
+### 📚 **What's Covered in [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ashishpatel26/context_engineering/blob/main/context_engineering/1_write_context.ipynb)**
 
 | Feature                      | Description                                                  |
   | ---------------------------- | ------------------------------------------------------------ |
@@ -112,7 +112,7 @@ Each strategy is accompanied by practical examples in this repo—see the notebo
 ## 2. Select Context
 **Description**: Pulling information into the context window to help an agent perform a task.
 
-### 📚 **What's Covered in [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/YOUR_USERNAME/YOUR_REPOSITORY/blob/main/PATH_TO_NOTEBOOK.ipynb)**
+### 📚 **What's Covered in [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ashishpatel26/context_engineering/blob/main/context_engineering/2_select_context.ipynb)**
 | Feature                  | Description                                                  |
 | ------------------------ | ------------------------------------------------------------ |
 | **Scratchpad Selection** | Fetching specific context from agent state. <br> • Selective state access in LangGraph nodes <br> • Multi-step workflows with context passing between nodes |
@@ -123,7 +123,7 @@ Each strategy is accompanied by practical examples in this repo—see the notebo
 ## 3. Compress Context
 **Description**: Retaining only the tokens required to perform a task.
 
-### 📚 **What's Covered in [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/YOUR_USERNAME/YOUR_REPOSITORY/blob/main/PATH_TO_NOTEBOOK.ipynb)**
+### 📚 **What's Covered in [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ashishpatel26/context_engineering/blob/main/context_engineering/3_compress_context.ipynb)**
 | Feature                        | Description                                                  |
 | ------------------------------ | ------------------------------------------------------------ |
 | **Conversation Summarization** | Managing long agent trajectories. <br> • End-to-end conversation summarization after task completion <br> • Token usage optimization (demonstrated reduction from 115k to 60k tokens) |
@@ -133,7 +133,7 @@ Each strategy is accompanied by practical examples in this repo—see the notebo
 ## 4. Isolate Context
 **Description**: Splitting up context to help an agent perform a task.
 
-### 📚 **What's Covered in [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/YOUR_USERNAME/YOUR_REPOSITORY/blob/main/PATH_TO_NOTEBOOK.ipynb)**
+### 📚 **What's Covered in [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ashishpatel26/context_engineering/blob/main/context_engineering/4_isolate_context.ipynb)**
 | Feature                    | Description                                                  |
 | -------------------------- | ------------------------------------------------------------ |
 | **Multi-Agent Systems**    | Separating concerns across specialized agents. <br> • Supervisor architecture for task delegation <br> • Specialized agents with isolated context windows (math expert, research expert) <br> • LangGraph Supervisor library implementation |
