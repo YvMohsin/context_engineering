@@ -1,8 +1,21 @@
 # 🧱 Context Engineering with LangGraph 
 
-Agents need context (e.g., instructions, external knowledge, tool feedback) to perform tasks. Context engineering is the art and science of filling the context window with just the right information at each step of an agent’s trajectory. This repository has a set of notebooks in the `context_engineering` folder that cover different strategies for context engineering, including **write, select, compress, and isolate**. For each, we explain how LangGraph is designed to support it with examples. 
+> “Context engineering is the art and science of filling the context window with just the right information at each step of an agent’s trajectory.”
+
+Agents rely on context—such as instructions, tool feedback, and external knowledge—to perform effectively. **Context engineering** ensures that at each step, an agent gets only what it needs. This repository provides interactive Jupyter notebooks demonstrating different strategies—**Write, Select, Compress, and Isolate**—all implemented with **LangGraph**.
 
 <img width="1231" height="448" alt="Screenshot 2025-07-13 at 2 57 28 PM" src="https://github.com/user-attachments/assets/8e7b59e0-4bb0-48f6-aeba-2d789ada55e3" />
+
+## 📁 Repository Overview
+
+Explore the full set of notebooks in the `context_engineering/` directory—each showcasing a distinct context engineering strategy.
+
+| #    | Notebook                     | Strategy         | Colab Link                                                   |
+| ---- | ---------------------------- | ---------------- | ------------------------------------------------------------ |
+| 1    | **1_write_context.ipynb**    | Write Context    | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ashishpatel26/context_engineering/blob/main/context_engineering/1_write_context.ipynb) |
+| 2    | **2_select_context.ipynb**   | Select Context   | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ashishpatel26/context_engineering/blob/main/context_engineering/2_select_context.ipynb) |
+| 3    | **3_compress_context.ipynb** | Compress Context | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ashishpatel26/context_engineering/blob/main/context_engineering/3_compress_context.ipynb) |
+| 4    | **4_isolate_context.ipynb**  | Isolate Context  | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ashishpatel26/context_engineering/blob/main/context_engineering/4_isolate_context.ipynb) |
 
 ## 🚀 Quickstart 
 
@@ -53,88 +66,81 @@ What are the types of context that we need to manage when building LLM applicati
 - **Knowledge** – facts, memories, etc
 - **Tools** – feedback from tool calls
 
-## Agent Challenges
+Here’s a **cleaned-up and formatted** version of your **“Agent Challenges”** and **“Context Engineering Strategies”** sections, using emphasis, quote styling, and spacing to improve readability:
 
-However, long-running tasks and accumulating feedback from tool calls mean that agents often utilize a large number of tokens. This can cause numerous problems: it can [exceed the size of the context window](https://cognition.ai/blog/kevin-32b), balloon cost / latency, or degrade agent performance. Drew Breunig [nicely outlined](https://www.dbreunig.com/2025/06/22/how-contexts-fail-and-how-to-fix-them.html) a number of specific ways that longer context can cause perform problems. 
+---
 
-With this in mind, [Cognition](https://cognition.ai/blog/dont-build-multi-agents) called out the importance of context engineering with agents:
+## ⚠️ Agent Challenges
 
-> “Context engineering” … is effectively the #1 job of engineers building AI agents.
+Long-running tasks and accumulating feedback from tool calls often mean that agents consume **large numbers of tokens**. This presents several challenges:
 
-[Anthropic](https://www.anthropic.com/engineering/built-multi-agent-research-system) also laid it out clearly:
+* Exceeding the [context window limit](https://cognition.ai/blog/kevin-32b)
+* Increased cost and latency
+* Degraded performance
 
-> *Agents often engage in conversations spanning hundreds of turns, requiring careful context management strategies.*
->
+Drew Breunig [highlighted specific failure modes](https://www.dbreunig.com/2025/06/22/how-contexts-fail-and-how-to-fix-them.html) where excessive or poorly managed context reduces agent effectiveness.
 
-## Context Engineering Strategies
+> “Context engineering… is effectively the #1 job of engineers building AI agents.”
+> — [Cognition](https://cognition.ai/blog/dont-build-multi-agents)
 
-In this repo, we cover some common strategies — write, select, compress, and isolate — for agent context engineering by reviewing various popular agents and papers. We then explain how LangGraph is designed to support them!
+> *“Agents often engage in conversations spanning hundreds of turns, requiring careful context management strategies.”*
+> — [Anthropic](https://www.anthropic.com/engineering/built-multi-agent-research-system)
 
-* **Writing context** - saving it outside the context window to help an agent perform a task.
-* **Selecting context** - pulling it into the context window to help an agent perform a task.
-* **Compressing context** - retaining only the tokens required to perform a task.
-* **Isolating context** - splitting it up to help an agent perform a task.
+---
+
+## 🧭 Context Engineering Strategies
+
+This repository explores four key strategies for managing agent context. These strategies are grounded in real-world use cases and implementations via LangGraph:
+
+* **✍️ Write Context** – Save context **outside the LLM’s window** (e.g., in memory or persistent state).
+* **🎯 Select Context** – **Retrieve only what’s needed** into the context window, based on relevance.
+* **📦 Compress Context** – **Summarize or reduce** token-heavy data to fit within context limits.
+* **🔒 Isolate Context** – **Separate tasks and workflows** to manage context more cleanly across agents or tools.
+
+Each strategy is accompanied by practical examples in this repo—see the notebook table above or strategy sections below for detailed walkthroughs.
 
 ### 1. Write Context
 **Description**: Saving information outside the context window to help an agent perform a task.
 
-### 📚 **What's Covered in [1_write_context.ipynb](context_engineering/1_write_context.ipynb)**
-- **Scratchpads in LangGraph**: Using state objects to persist information during agent sessions
-  - StateGraph implementation with TypedDict for structured data
-  - Writing context to state and accessing it across nodes
-  - Checkpointing for fault tolerance and pause/resume workflows
-- **Memory Systems**: Long-term persistence across multiple sessions
-  - InMemoryStore for storing memories with namespaces
-  - Integration with checkpointing for comprehensive memory management
-  - Examples of storing and retrieving jokes with user context
+### 📚 **What's Covered in [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/YOUR_USERNAME/YOUR_REPOSITORY/blob/main/PATH_TO_NOTEBOOK.ipynb)**
+
+| Feature                      | Description                                                  |
+  | ---------------------------- | ------------------------------------------------------------ |
+  | **Scratchpads in LangGraph** | Using state objects to persist information during agent sessions. <br> • `StateGraph` implementation with `TypedDict` for structured data <br> • Writing context to state and accessing it across nodes <br> • Checkpointing for fault tolerance and pause/resume workflows |
+  | **Memory Systems**           | Long-term persistence across multiple sessions. <br> • `InMemoryStore` for storing memories with namespaces <br> • Integration with checkpointing for comprehensive memory management <br> • Examples of storing and retrieving jokes with user context |
 
 ## 2. Select Context
 **Description**: Pulling information into the context window to help an agent perform a task.
 
-### 📚 **What's Covered in [2_select_context.ipynb](context_engineering/2_select_context.ipynb)**
-- **Scratchpad Selection**: Fetching specific context from agent state
-  - Selective state access in LangGraph nodes
-  - Multi-step workflows with context passing between nodes
-- **Memory Retrieval**: Selecting relevant memories for current tasks
-  - Namespace-based memory retrieval
-  - Context-aware memory selection to avoid irrelevant information
-- **Tool Selection**: RAG-based tool retrieval for large tool sets
-  - LangGraph Bigtool library for semantic tool search
-  - Embedding-based tool description matching
-  - Examples with math library functions and semantic retrieval
-- **Knowledge Retrieval**: RAG implementation for external knowledge
-  - Vector store creation with document splitting
-  - Retriever tools integrated with LangGraph agents
-  - Multi-turn conversations with context-aware retrieval
+### 📚 **What's Covered in [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/YOUR_USERNAME/YOUR_REPOSITORY/blob/main/PATH_TO_NOTEBOOK.ipynb)**
+| Feature                  | Description                                                  |
+| ------------------------ | ------------------------------------------------------------ |
+| **Scratchpad Selection** | Fetching specific context from agent state. <br> • Selective state access in LangGraph nodes <br> • Multi-step workflows with context passing between nodes |
+| **Memory Retrieval**     | Selecting relevant memories for current tasks. <br> • Namespace-based memory retrieval <br> • Context-aware memory selection to avoid irrelevant information |
+| **Tool Selection**       | RAG-based tool retrieval for large tool sets. <br> • LangGraph Bigtool library for semantic tool search <br> • Embedding-based tool description matching <br> • Examples with math library functions and semantic retrieval |
+| **Knowledge Retrieval**  | RAG implementation for external knowledge. <br> • Vector store creation with document splitting <br> • Retriever tools integrated with LangGraph agents <br> • Multi-turn conversations with context-aware retrieval |
 
 ## 3. Compress Context
 **Description**: Retaining only the tokens required to perform a task.
 
-### 📚 **What's Covered in [3_compress_context.ipynb](context_engineering/3_compress_context.ipynb)**
-- **Conversation Summarization**: Managing long agent trajectories
-  - End-to-end conversation summarization after task completion
-  - Token usage optimization (demonstrated reduction from 115k to 60k tokens)
-- **Tool Output Compression**: Reducing token-heavy tool responses
-  - Summarization of RAG retrieval results
-  - Integration with LangGraph tool nodes
-  - Practical examples with blog post retrieval and summarization
-- **State-based Compression**: Using LangGraph state for context management
-  - Custom state schemas with summary fields
-  - Conditional summarization based on context length
+### 📚 **What's Covered in [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/YOUR_USERNAME/YOUR_REPOSITORY/blob/main/PATH_TO_NOTEBOOK.ipynb)**
+| Feature                        | Description                                                  |
+| ------------------------------ | ------------------------------------------------------------ |
+| **Conversation Summarization** | Managing long agent trajectories. <br> • End-to-end conversation summarization after task completion <br> • Token usage optimization (demonstrated reduction from 115k to 60k tokens) |
+| **Tool Output Compression**    | Reducing token-heavy tool responses. <br> • Summarization of RAG retrieval results <br> • Integration with LangGraph tool nodes <br> • Practical examples with blog post retrieval and summarization |
+| **State-based Compression**    | Using LangGraph state for context management. <br> • Custom state schemas with summary fields <br> • Conditional summarization based on context length |
 
 ## 4. Isolate Context
 **Description**: Splitting up context to help an agent perform a task.
 
-### 📚 **What's Covered in [4_isolate_context.ipynb](context_engineering/4_isolate_context.ipynb)**
-- **Multi-Agent Systems**: Separating concerns across specialized agents
-  - Supervisor architecture for task delegation
-  - Specialized agents with isolated context windows (math expert, research expert)
-  - LangGraph Supervisor library implementation
-- **Sandboxed Environments**: Isolating context in execution environments
-  - PyodideSandboxTool for secure code execution
-  - State isolation outside the LLM context window
-  - Examples of context storage in sandbox variables
-- **State-based Isolation**: Using LangGraph state schemas for context separation
-  - Structured state design for selective context exposure
-  - Field-based isolation within agent state objects
+### 📚 **What's Covered in [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/YOUR_USERNAME/YOUR_REPOSITORY/blob/main/PATH_TO_NOTEBOOK.ipynb)**
+| Feature                    | Description                                                  |
+| -------------------------- | ------------------------------------------------------------ |
+| **Multi-Agent Systems**    | Separating concerns across specialized agents. <br> • Supervisor architecture for task delegation <br> • Specialized agents with isolated context windows (math expert, research expert) <br> • LangGraph Supervisor library implementation |
+| **Sandboxed Environments** | Isolating context in execution environments. <br> • `PyodideSandboxTool` for secure code execution <br> • State isolation outside the LLM context window <br> • Examples of context storage in sandbox variables |
+| **State-based Isolation**  | Using LangGraph state schemas for context separation. <br> • Structured state design for selective context exposure <br> • Field-based isolation within agent state objects |
+
+---
+
+**Thanks for reading :pray:**	
 
